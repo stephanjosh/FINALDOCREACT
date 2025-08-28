@@ -10,7 +10,7 @@ function TutorialsList(){
     const [searchTitle, setSearchTitle] = useState("");
 
     useEffect(() =>{
-        retrieveTutorials();
+        // retrieveTutorials();
     }, []);
 
     const onChangeSearchTitle = () =>{
@@ -24,23 +24,23 @@ function TutorialsList(){
         });
     };
 
-    const refreshList = ()=>{
-        retrieveTutorials();
-        setCurrentTutorial(null);
-        setCurrentIndex(index)
-    };
+    // const refreshList = ()=>{
+    //     retrieveTutorials();
+    //     setCurrentTutorial(null);
+    //     setCurrentIndex(index)
+    // };
 
-    const removeAllTutorials =() =>{
-        TutorialService.removeAll()
-        .then((response) =>{
-            //the data here is actually a response body from the axios response
-            console.log(response.data)
-            refreshList()
-        })
-        .catch((e) =>{
-            console.log(e)
-        });
-    };
+    // const removeAllTutorials =() =>{
+    //     TutorialService.removeAll()
+    //     .then((response) =>{
+    //         //the data here is actually a response body from the axios response
+    //         console.log(response.data)
+    //         refreshList()
+    //     })
+    //     .catch((e) =>{
+    //         console.log(e)
+    //     });
+    // };
 
     const findByTitle = () =>{
         TutorialService.findByTitle(searchTitle)
